@@ -108,7 +108,6 @@ function guessHandler() {
             return;
         }
         if (!guessInput) throw new Error("Поле ввода не найдено");
-        
         const guess = Math.floor(parseFloat(guessInput.value));
         if (isNaN(guess)) {
             throw new Error("Введите число");
@@ -119,7 +118,6 @@ function guessHandler() {
         if (!Number.isInteger(guess)) {
             throw new Error("Введите целое число");
         }
-        
         if (guess === secretNumber) {
             win();
             endGame();
@@ -246,6 +244,7 @@ function win() {
         if (temperature) temperature.innerText = "🏆 Великолепно! 🏆";
         document.body.classList.add("victory");
         setTimeout(() => document.body.classList.remove("victory"), 1000);
+        updateLife;
     } catch (error) {
         console.error("Ошибка при победе:", error);
     }

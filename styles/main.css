@@ -67,7 +67,7 @@ overflow-y:auto;
     }
 }
 
-#historyList .badge {
+/* #historyList .badge {
     transition: transform 0.2s, opacity 0.2s;
     animation: popIn 0.3s ease-out;
 }
@@ -75,4 +75,4 @@ overflow-y:auto;
 @keyframes popIn {
     0% { transform: scale(0.8); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
-}
+} */
