@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Угадай число</title>
+    <link rel="icon" href="resources/free-icon-joystick-5972128.png">
+    <link rel="stylesheet" href="styles/css/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div class="modal fade" id="welcomeModal" data-bs-keyboard="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <h2>Добро пожаловать</h2>
+                    <p>Компьютер загадывает число. Попробуйте угадать его.</p>
+                    <ul class="text-start">
+                        <li><i class="bi bi-1-circle"></i> Введите диапазон [A;B] целых чисел</li>
+                        <li><i class="bi bi-2-circle"></i> Попытки рассчитываются по формуле log₂(B-A+1)</li>
+                        <li><i class="bi bi-3-circle"></i> После каждой попытки будет подсказка</li>
+                    </ul>
+                    <p class="text-muted"><i class="bi bi-hand-index"></i> Нажмите в любом месте чтобы начать</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container game-container">
+        <h1 class="text-center mb-4"><i class="bi bi-joystick"></i> Угадай число</h1>
+        
+        <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+        <div class="row g-3 justify-content-center align-items-center control-panel" id="modelRules">
+            <div class="col-12 col-md-auto text-center">
+                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#rulesModal">
+                    <i class="bi bi-journal-bookmark"></i> Правила игры
+                </button>
+            </div>
+            <div class="col-12 col-md-auto text-center">
+                <button id="musicBtn" class="btn btn-success w-100">
+                    <i class="bi bi-headphones"></i> Включить музыку
+                </button>
+                <input type="range" class="form-range mt-2" id="volume" min="0" max="1" step="0.01" value="0.5">
+            </div>
+        </div>
+
+        <!-- ДИАПАЗОН -->
+        <div class="row g-2 justify-content-center mt-4">
+            <div class="col-5 col-md-2">
+                <input type="number" id="min" class="form-control" placeholder="A">
+            </div>
+            <div class="col-5 col-md-2">
+                <input type="number" id="max" class="form-control" placeholder="B">
+            </div>
+            <div class="col-10 col-md-2">
+                <button id="startGame" class="btn btn-warning w-100">
+                    <i class="bi bi-play-fill"></i> Начать игру
+                </button>
+            </div>
+        </div>
+
+        <!-- ИГРА -->
+        <div class="game-block mt-4">
+            <input type="number" id="guessInput" class="form-control mb-3" placeholder="Введите число" disabled>
+            <button id="guessBtn" class="btn btn-danger w-100 mb-3" disabled>
+                <i class="bi bi-check-lg"></i> Проверить
+            </button>
+            <!-- КНОПКА РЕСТАРТА -->
+            <button id="restartBtn" class="btn btn-success w-100 mb-3" style="display: none;">
+                <i class="bi bi-arrow-clockwise"></i> Играть заново
+            </button>
+            <h4 id="resultText"></h4>
+            <h5 id="temperature"></h5>
+            <h6 class="mt-4"><i class="bi bi-clock-history"></i> История попыток</h6>
+            <ul id="historyList" class="d-flex flex-wrap gap-2 list-unstyled mb-0"></ul>
+        </div>
+
+        <!-- ЖИЗНИ -->
+        <div class="mt-4">
+            <h5 class="text-center"><i class="bi bi-heart-pulse"></i> Оставшиеся попытки</h5>
+            <div class="progress">
+                <div id="lifeBar" class="progress-bar bg-success" style="width:100%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРАВИЛА -->
+    <div class="modal fade" id="rulesModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-info-circle"></i> Правила игры</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul>
+                        <li>Введите диапазон целых чисел [A;B]</li>
+                        <li>При вводе числа вне диапазона жизнь не снимется</li>
+                        <li>После каждой попытки машина будет подсказывать направление</li>
+                        <li>Не угадаете за отведённое количество попыток — проиграете</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="music" src="resources/-asia.mp3"></audio>
+    <script src="scripts/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts/index.js"></script>
+</body>
+</html>
